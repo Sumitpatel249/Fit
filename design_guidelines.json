@@ -1,0 +1,104 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 2: The Performance Pro",
+  "typography": {
+    "headings": {
+      "family": "'Bebas Neue', sans-serif",
+      "weight": "font-black",
+      "tracking": "tracking-normal",
+      "usage": "Use for massive impact metrics (e.g., Calorie numbers, % scores) and top-level Section Headers (H1, H2)."
+    },
+    "body": {
+      "family": "'Manrope', sans-serif",
+      "weight": "font-medium",
+      "tracking": "tracking-tight",
+      "usage": "Use for all data tables, AI coaching text, and UI labels."
+    },
+    "labels": {
+      "style": "uppercase text-xs font-bold tracking-[0.2em] text-zinc-400"
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "#0A0A0A",
+      "surface": "#141414",
+      "surface_elevated": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "accents": {
+      "kinetic_blaze": "#FF3B30",
+      "volt_blue": "#007AFF",
+      "neon_green": "#30D158",
+      "warning_amber": "#FF9F0A"
+    },
+    "borders": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "focus": "rgba(255, 255, 255, 0.3)",
+      "active_blaze": "rgba(255, 59, 48, 0.5)"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_system": "MODE B: THE CONTROL ROOM GRID",
+    "container_padding": "p-4 md:p-6 lg:p-8",
+    "gap_strategy": "gap-4 md:gap-6",
+    "card_style": {
+      "background": "bg-[#141414]",
+      "border": "border border-white/10",
+      "radius": "rounded-sm",
+      "shadow": "shadow-none",
+      "inner_highlight": "inset-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+    }
+  },
+  "components_strategy": {
+    "ai_coach_panel": {
+      "style": "Retro-Futurism mixed with Tactical Minimalism. Use the abstract textured background with an extremely heavy black overlay (bg-black/80). High-contrast Volt Blue for the AI 'Voice' and Electric Blaze for critical alerts.",
+      "alerts": "Use solid 1px bordered badges with vivid text. E.g., border-[#FF3B30] text-[#FF3B30] bg-[#FF3B30]/10 for 'LOW PROTEIN'."
+    },
+    "weekly_report": {
+      "style": "Grid Borders (The Technical Look). A bento box layout where internal borders define the metrics. Remove the outer border to let it blend, or use strict tabular borders."
+    },
+    "buttons": {
+      "primary": "bg-white text-black font-bold uppercase tracking-wider rounded-sm hover:bg-gray-200 transition-colors",
+      "secondary": "bg-transparent border border-white/20 text-white hover:border-white/50 transition-colors rounded-sm"
+    },
+    "charts": {
+      "style": "Strictly sharp lines, no curves (step or linear interpolation). Use Recharts with neon stroke colors (Volt Blue, Electric Blaze) and no fill/gradient."
+    }
+  },
+  "motion": {
+    "hover": "Instant or very fast (100ms). No slow, muddy transitions. Elements should feel responsive like a tactical HUD.",
+    "focus": "High-contrast 2px solid ring, no soft blur rings."
+  },
+  "media_urls": {
+    "ai_coach_background": {
+      "url": "https://images.unsplash.com/photo-1761078739436-ccee01f3d89c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxkYXJrJTIwdGV4dHVyZWQlMjBiYWNrZ3JvdW5kJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzc2MjAyNDc1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark abstract textured background. Use with heavy bg-black/80 overlay behind the AI Coach Panel to give depth without losing text legibility.",
+      "category": "background"
+    },
+    "user_avatar": {
+      "url": "https://images.unsplash.com/photo-1549505415-e16dbd446231?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxkYXJrJTIwZ3ltJTIwYXRobGV0ZXxlbnwwfHx8fDE3NzYyMDI0NzZ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Grayscale tactical athlete image. Use for the user profile/avatar area.",
+      "category": "avatar"
+    }
+  },
+  "data_testing_rules": {
+    "requirement": "All interactive and key informational elements MUST include a `data-testid` attribute.",
+    "convention": "kebab-case, role-based. e.g., `data-testid='ai-alert-low-protein'`, `data-testid='weekly-avg-calories'`"
+  },
+  "instructions_to_main_agent": [
+    "You are building a high-end, 'Tactical Minimalism' fitness dashboard using Archetype 2: The Performance Pro.",
+    "NEVER use soft shadows, rounded corners beyond 4px, or muddy gradients.",
+    "Use Shadcn UI but heavily customize the radius to '0' or '0.125rem' and replace default shadows with 1px borders.",
+    "The AI Coach panel is the core feature. Make the 'Alerts' violently visible using Electric Blaze (#FF3B30) for warnings and Volt Blue (#007AFF) for info.",
+    "Implement the 'Daily Entry Form' as a crisp, side-panel or modal dialog using Shadcn, with strict tabular inputs.",
+    "Store all data in localStorage as requested.",
+    "For the 'Weekly Report Engine', use a dense bento grid layout (Mode B) showing all metrics side-by-side without wasted space.",
+    "Include 'Bebas Neue' and 'Manrope' via Google Fonts in the index.html or global css (@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700&display=swap');).",
+    "Ensure every single stat card, button, and alert badge has a `data-testid` attribute.",
+    "Provide a strict dark mode only UI."
+  ]
+}
