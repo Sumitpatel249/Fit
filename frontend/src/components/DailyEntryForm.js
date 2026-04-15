@@ -62,7 +62,16 @@ const DailyEntryForm = ({ onClose, editDate = null }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addDailyEntry(formData);
+    const parsedData = {
+      ...formData,
+      calories: Number(formData.calories) || 0,
+      protein: Number(formData.protein) || 0,
+      carbs: Number(formData.carbs) || 0,
+      fats: Number(formData.fats) || 0,
+      sleep: Number(formData.sleep) || 0,
+      hydration: Number(formData.hydration) || 0,
+    };
+    addDailyEntry(parsedData);
     onClose();
   };
 

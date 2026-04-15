@@ -1,21 +1,19 @@
 import React from 'react';
-import { getTodayEntry, getUserTargets } from '../utils/dataManager';
 import { calculateRoutinePercentage } from '../utils/aiEngine';
 
-const KPICards = () => {
-  const todayEntry = getTodayEntry();
-  const targets = getUserTargets();
-
-  const todayCalories = todayEntry?.calories || 0;
-  const todayProtein = todayEntry?.protein || 0;
-  const todaySleep = todayEntry?.sleep || 0;
-  const todayHydration = todayEntry?.hydration || 0;
+const KPICards = ({ todayEntry, targets }) => {
+  const todayCalories = Number(todayEntry?.calories) || 0;
+  const todayProtein = Number(todayEntry?.protein) || 0;
+  const todaySleep = Number(todayEntry?.sleep) || 0;
+  const todayHydration = Number(todayEntry?.hydration) || 0;
   const routinePercent = todayEntry ? calculateRoutinePercentage(todayEntry, targets) : 0;
 
   const calorieProgress = targets.calories ? (todayCalories / targets.calories) * 100 : 0;
   const proteinProgress = targets.protein ? (todayProtein / targets.protein) * 100 : 0;
   const sleepProgress = targets.sleepHours ? (todaySleep / targets.sleepHours) * 100 : 0;
   const hydrationProgress = targets.hydrationLiters ? (todayHydration / targets.hydrationLiters) * 100 : 0;
+  const completedWorkouts = todayEntry?.workouts?.filter(w => w.completed).length || 0;
+  const totalWorkouts = todayEntry?.workouts?.length || 0;
 
   const stats = [
     {
@@ -65,10 +63,10 @@ const KPICards = () => {
     },
     {
       label: 'WORKOUTS',
-      value: todayEntry?.workouts?.filter(w => w.completed).length || 0,
+      value: completedWorkouts,
       unit: 'DONE',
-      target: todayEntry?.workouts?.length || 0,
-      progress: todayEntry?.workouts?.length ? (todayEntry.workouts.filter(w => w.completed).length / todayEntry.workouts.length) * 100 : 0,
+      target: totalWorkouts,
+      progress: totalWorkouts ? (completedWorkouts / totalWorkouts) * 100 : 0,
       color: '#007AFF',
       testId: 'kpi-workouts'
     }
@@ -80,8 +78,8 @@ const KPICards = () => {
         TODAY'S PERFORMANCE
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {stats.map((stat, index) => (
-          <div key={index} className="stat-card" data-testid={stat.testId}>
+        {stats.map((stat) => (
+          <div key={stat.testId} className="stat-card" data-testid={stat.testId}>
             <div className="metric-label mb-3">{stat.label}</div>
             <div className="flex items-baseline gap-2 mb-3">
               <span className="metric-value" style={{ color: stat.color }}>

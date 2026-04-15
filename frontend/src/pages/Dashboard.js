@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Plus } from 'lucide-react';
 import DailyEntryForm from '../components/DailyEntryForm';
 import KPICards from '../components/KPICards';
@@ -6,24 +6,33 @@ import AICoachPanel from '../components/AICoachPanel';
 import WeeklyReport from '../components/WeeklyReport';
 import NutritionCalculator from '../components/NutritionCalculator';
 import TargetSettings from '../components/TargetSettings';
-import { getDailyEntries } from '../utils/dataManager';
+import { getDailyEntries, getTodayEntry, getUserTargets } from '../utils/dataManager';
+import { analyzeUserData, generateWeeklyReport } from '../utils/aiEngine';
 
 const Dashboard = () => {
   const [showEntryForm, setShowEntryForm] = useState(false);
   const [showNutritionCalc, setShowNutritionCalc] = useState(false);
   const [showTargetSettings, setShowTargetSettings] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [todayEntry, setTodayEntry] = useState(null);
+  const [targets, setTargets] = useState(getUserTargets());
+  const [analysis, setAnalysis] = useState(null);
+  const [weeklyReport, setWeeklyReport] = useState(null);
 
-  const handleRefresh = () => {
-    setRefreshKey(prev => prev + 1);
-  };
+  const refreshData = useCallback(() => {
+    setTodayEntry(getTodayEntry());
+    setTargets(getUserTargets());
+    setAnalysis(analyzeUserData());
+    setWeeklyReport(generateWeeklyReport());
+  }, []);
 
   useEffect(() => {
-    const entries = getDailyEntries();
-    if (entries.length === 0) {
+    refreshData();
+    // Show target settings if no custom targets were saved
+    const savedTargets = localStorage.getItem('fitnessApp_userTargets');
+    if (!savedTargets) {
       setShowTargetSettings(true);
     }
-  }, []);
+  }, [refreshData]);
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
@@ -72,13 +81,13 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Column - Main Stats */}
           <div className="lg:col-span-2 space-y-6">
-            <KPICards key={refreshKey} />
-            <WeeklyReport key={refreshKey} />
+            <KPICards todayEntry={todayEntry} targets={targets} />
+            <WeeklyReport report={weeklyReport} />
           </div>
 
           {/* Right Column - AI Coach */}
           <div className="lg:col-span-1">
-            <AICoachPanel key={refreshKey} />
+            <AICoachPanel analysis={analysis} />
           </div>
         </div>
       </main>
@@ -88,7 +97,7 @@ const Dashboard = () => {
         <DailyEntryForm
           onClose={() => {
             setShowEntryForm(false);
-            handleRefresh();
+            refreshData();
           }}
         />
       )}
@@ -103,7 +112,7 @@ const Dashboard = () => {
         <TargetSettings
           onClose={() => {
             setShowTargetSettings(false);
-            handleRefresh();
+            refreshData();
           }}
         />
       )}

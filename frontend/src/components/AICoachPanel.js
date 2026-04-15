@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, AlertTriangle, Info, TrendingUp, TrendingDown } from 'lucide-react';
-import { analyzeUserData } from '../utils/aiEngine';
+import { ChevronDown, ChevronUp, AlertTriangle, Info, TrendingUp } from 'lucide-react';
 
-const AICoachPanel = () => {
+const AICoachPanel = ({ analysis }) => {
   const [expanded, setExpanded] = useState(true);
-  const analysis = analyzeUserData();
+
+  const defaultAnalysis = {
+    alerts: [],
+    suggestions: ['Add your first daily entry to start receiving AI coaching insights.'],
+    weeklyStats: { avgCalories: 0, avgProtein: 0, workoutDays: 0, avgRoutine: 0 }
+  };
+
+  const data = analysis || defaultAnalysis;
 
   const getAlertIcon = (type) => {
     switch (type) {
       case 'critical':
         return <AlertTriangle className="w-4 h-4" />;
-      case 'warning':
-        return <Info className="w-4 h-4" />;
       default:
         return <Info className="w-4 h-4" />;
     }
@@ -59,13 +63,13 @@ const AICoachPanel = () => {
           {expanded && (
             <div className="p-6 space-y-6">
               {/* Alerts */}
-              {analysis.alerts.length > 0 && (
+              {data.alerts.length > 0 && (
                 <div data-testid="ai-alerts-section">
                   <h3 className="metric-label mb-3">ALERTS</h3>
                   <div className="space-y-2">
-                    {analysis.alerts.map((alert, index) => (
+                    {data.alerts.map((alert, index) => (
                       <div
-                        key={index}
+                        key={`alert-${alert.type}-${index}`}
                         className={`alert-badge flex items-center gap-2 w-full ${getAlertClass(alert.type)}`}
                         data-testid={`ai-alert-${alert.type}-${index}`}
                       >
@@ -77,7 +81,7 @@ const AICoachPanel = () => {
                 </div>
               )}
 
-              {analysis.alerts.length === 0 && (
+              {data.alerts.length === 0 && (
                 <div className="alert-success flex items-center gap-2" data-testid="ai-alert-all-clear">
                   <Info className="w-4 h-4" />
                   <span>ALL SYSTEMS OPTIMAL</span>
@@ -85,13 +89,13 @@ const AICoachPanel = () => {
               )}
 
               {/* Suggestions */}
-              {analysis.suggestions.length > 0 && (
+              {data.suggestions.length > 0 && (
                 <div data-testid="ai-suggestions-section">
                   <h3 className="metric-label mb-3">RECOMMENDATIONS</h3>
                   <div className="space-y-3">
-                    {analysis.suggestions.map((suggestion, index) => (
+                    {data.suggestions.map((suggestion, index) => (
                       <div
-                        key={index}
+                        key={`suggestion-${index}`}
                         className="bg-[#141414] border border-white/10 rounded-sm p-4 text-sm text-zinc-300"
                         data-testid={`ai-suggestion-${index}`}
                       >
@@ -114,25 +118,25 @@ const AICoachPanel = () => {
                   <div className="bg-[#141414] border border-white/10 rounded-sm p-3">
                     <div className="text-xs text-zinc-500 mb-1">AVG CALORIES</div>
                     <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }} data-testid="trend-avg-calories">
-                      {analysis.weeklyStats.avgCalories}
+                      {data.weeklyStats.avgCalories}
                     </div>
                   </div>
                   <div className="bg-[#141414] border border-white/10 rounded-sm p-3">
                     <div className="text-xs text-zinc-500 mb-1">AVG PROTEIN</div>
                     <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }} data-testid="trend-avg-protein">
-                      {analysis.weeklyStats.avgProtein}g
+                      {data.weeklyStats.avgProtein}g
                     </div>
                   </div>
                   <div className="bg-[#141414] border border-white/10 rounded-sm p-3">
                     <div className="text-xs text-zinc-500 mb-1">WORKOUT DAYS</div>
                     <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }} data-testid="trend-workout-days">
-                      {analysis.weeklyStats.workoutDays}/7
+                      {data.weeklyStats.workoutDays}/7
                     </div>
                   </div>
                   <div className="bg-[#141414] border border-white/10 rounded-sm p-3">
                     <div className="text-xs text-zinc-500 mb-1">AVG ROUTINE</div>
                     <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }} data-testid="trend-avg-routine">
-                      {analysis.weeklyStats.avgRoutine}%
+                      {data.weeklyStats.avgRoutine}%
                     </div>
                   </div>
                 </div>
